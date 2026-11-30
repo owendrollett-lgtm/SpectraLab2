@@ -1,0 +1,10 @@
+SPECTRALAB V2 — HOSTED DEMO
+Upload index.html, server.py, requirements.txt, DEPLOY.txt and README.txt to the root of a GitHub repository. In Render create a Python Web Service (not Static Site), select the repository and enter:
+Build command: pip install -r requirements.txt
+Start command: python server.py
+Health check path: /health
+Environment variable: PYTHON_VERSION = 3.12.12
+Choose a free instance for initial testing if available. Its resources and cold starts can limit speed. Open the generated HTTPS URL. The health endpoint confirms only that the local service is up.
+Test: Load API example, review peaks, check acknowledgement, Search MassBank Europe. Compare with Open raw API query and the official MassBank website. A successful test requires real accession IDs, actual reference peak lists and compatible scores. For a stronger test use a known authentic reference's original peaks and acquisition settings. A no-match result is not an API failure.
+Local run: python3 -m pip install -r requirements.txt; python3 server.py; open http://127.0.0.1:8765/.
+This version supersedes local-only networking directions in README.txt. On hosted pages, the backend sends peak lists to MassBank and processes SMILES for RDKit; do not submit confidential data. Search uses POST to this server but GET to MassBank. Hosting/upstream logs may retain data. Shared search limit 12/min, four concurrent upstream calls. No image upload to backend. Local mock tests passed; no live API or Render deployment verified. Python stdlib HTTP server is for small demos only; before production use, add a hardened production server, auth, per-user rate limits, logging/privacy review and verify MassBank acceptable use/licensing with operators. No scientific validation. Do not represent as official MassBank software.
